@@ -16,7 +16,9 @@ Solo para móvil y en horizontal. La cámara y el giroscopio exigen que la pági
 
 Cada ronda dura 90 segundos. El cargador lleva cinco cartuchos y se recarga solo. Las flechas del borde de la mira señalan los pájaros más cercanos.
 
-Desde la portada se comparte el juego, y al acabar la ronda, una imagen con el resultado. Si el navegador no tiene menú de compartir, se copia el texto con el enlace.
+Desde la portada se comparte el juego. Al acabar la ronda se reta a un amigo: se envía una imagen con el resultado y un enlace que lleva la marca que hay que superar. Si el navegador no tiene menú de compartir, se copia el texto con el enlace.
+
+El enlace del reto es la dirección del juego con `?de=Ana&reto=1240`; el nombre es opcional. No hay servidor que compruebe los puntos, así que cualquiera puede cambiarlos a mano.
 
 Si no hay cámara se caza en un paisaje dibujado, y si no hay giroscopio se arrastra la mira con el dedo.
 

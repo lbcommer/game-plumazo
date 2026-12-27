@@ -1,6 +1,7 @@
 <div class="fill"><canvas id="poster" aria-hidden="true"></canvas></div>
 <main id="start" class="front">
  <h1>Plumazo</h1>
+ <p id="reto" hidden></p>
  <p class="how">Coge el móvil en horizontal y gira sobre ti mismo: los pájaros vuelan a tu alrededor. Pulgar izquierdo para el zoom, pulgar derecho para disparar.</p>
  <p id="msg" class="note" role="status"></p>
  <div class="row"><button id="go" class="go">Empezar a cazar</button><button id="alt" class="alt">Probar sin cámara</button><button id="shareGame" class="alt">Compartir</button></div>
@@ -9,13 +10,14 @@
  <h2 id="pts"></h2>
  <div class="stats"><span><b id="e1"></b>pájaros</span><span><b id="e2"></b>puntería</span><span><b id="e3"></b>tiro más lejano</span></div>
  <p id="rec"></p>
- <div class="row"><button id="again" class="go">Otra ronda</button><button id="shareScore" class="alt">Compartir</button><button id="home" class="alt">Inicio</button></div>
+ <label id="firma">Tu nombre <input id="nombre" maxlength="16" placeholder="Opcional" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+ <div class="row"><button id="shareScore" class="go">Retar a un amigo</button><button id="again" class="alt">Otra ronda</button><button id="home" class="alt">Inicio</button></div>
  <p id="msg2" class="note" role="status"></p>
 </section>
 <section id="game" class="fill" hidden>
  <div id="scope"><div id="lens"><video id="cam" playsinline muted autoplay hidden></video><canvas id="view"></canvas></div><div id="shade"></div></div>
  <div id="zoom" role="slider" tabindex="0" aria-label="Zoom de la mira" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><div id="knob"><div id="tape"></div></div></div>
- <div class="hud" id="hs">Puntos<b id="sc">0</b></div>
+ <div class="hud" id="hs">Puntos<b id="sc">0</b><span id="meta"></span></div>
  <div class="hud" id="ht">Tiempo<b id="tm">90</b></div>
  <div id="right"><div id="ammo" aria-hidden="true"></div><button id="fire">Disparar</button></div>
  <div id="toast" role="status" hidden></div>
