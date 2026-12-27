@@ -1,10 +1,11 @@
 {
   "name": "game-plumazo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Juego de caza en realidad aumentada para el navegador del móvil",
   "scripts": {
     "build": "node build.js",
+    "imagen": "node herramientas/imagen.js",
     "test": "node tests/partida.js"
   }
 }

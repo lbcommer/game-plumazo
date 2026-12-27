@@ -7,7 +7,7 @@ button{font:700 19px/1.1 inherit;font-family:inherit;border:0;cursor:pointer;min
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .fill{position:fixed;inset:0}
 #poster{width:100%;height:100%;display:block}
-.front{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;overflow-y:auto;
+.front{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;gap:14px;overflow-y:auto;
  padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
 .front>*{max-width:min(46vw,460px)}
 .front p{margin:0}
@@ -15,10 +15,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 #8f1f0d}
 .alt{background:#ffffffd9;color:var(--ink);padding:10px 20px;border-radius:999px;font-size:17px}
 #pts{font-size:clamp(34px,5.4vw,56px);white-space:nowrap}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-#msg:empty{display:none}#msg{font-weight:700;background:#fff;border-radius:12px;padding:8px 12px}
-#share{position:fixed;top:max(8px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+.note:empty{display:none}.note{-webkit-user-select:text;user-select:text;overflow-wrap:anywhere;font-weight:700;background:#fff;border-radius:12px;padding:8px 12px}
 .stats{display:flex;gap:26px;flex-wrap:wrap}.stats b{display:block;font-size:30px;line-height:1}
-@media(orientation:portrait){.front{justify-content:flex-end}.front>*{max-width:100%}h1,h2{font-size:clamp(48px,16vw,96px)}}
+#end .row{gap:8px;max-width:none}
+@media(orientation:portrait){.front{justify-content:safe flex-end}.front>*{max-width:100%}h1,h2{font-size:clamp(48px,16vw,96px)}}
 @media(max-height:330px){.front{gap:8px}.how{font-size:15px;line-height:1.25}h1,h2{font-size:44px}}
 
 #game{background:radial-gradient(circle at 50% 50%,#2b3c44 0,#131f25 62%,#0b1317 100%);touch-action:none;color:#fff}

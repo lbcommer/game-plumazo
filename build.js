@@ -13,6 +13,14 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), `<!doctype html>
 <title>Plumazo</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="${descripcion}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plumazo">
+<meta property="og:description" content="${descripcion}">
+<meta property="og:url" content="https://lbcommer.github.io/game-plumazo/">
+<meta property="og:image" content="https://lbcommer.github.io/game-plumazo/docs/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#58c3cf">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,${icono}">
@@ -38,7 +46,6 @@ if (arg) fs.writeFileSync(arg.split('=')[1], `<title>Plumazo</title>
 ${fuentes}
 <style>
 ${css}</style>
-${cuerpo}<claude-share id="share"></claude-share>
-<script>
+${cuerpo}<script>
 ${js}</script>
 `);

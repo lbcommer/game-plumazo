@@ -5,6 +5,14 @@
 <title>Plumazo</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Caza en realidad aumentada para el móvil: busca pájaros con la cámara dentro de una mira telescópica.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plumazo">
+<meta property="og:description" content="Caza en realidad aumentada para el móvil: busca pájaros con la cámara dentro de una mira telescópica.">
+<meta property="og:url" content="https://lbcommer.github.io/game-plumazo/">
+<meta property="og:image" content="https://lbcommer.github.io/game-plumazo/docs/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#58c3cf">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNlMjNjMWUiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE5Ii8+PHBhdGggZD0iTTMyIDZ2OU0zMiA0OXY5TTYgMzJoOU00OSAzMmg5Ii8+PC9nPjxwYXRoIGQ9Ik0xMiA1M0MxOSA0MiAyMSAyNSAzNCAxNWM3LTUgMTMtNiAxOC01IDEgNi0xIDEzLTcgMTktOSA5LTE5IDExLTI2IDE3eiIgZmlsbD0iIzEwMjYyZSIgc3Ryb2tlPSIjZTIzYzFlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiLz48cGF0aCBkPSJNMTMgNTJDMjIgNDAgMzIgMjggNDYgMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlZDNkYyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K">
@@ -22,7 +30,7 @@ button{font:700 19px/1.1 inherit;font-family:inherit;border:0;cursor:pointer;min
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .fill{position:fixed;inset:0}
 #poster{width:100%;height:100%;display:block}
-.front{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;overflow-y:auto;
+.front{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;gap:14px;overflow-y:auto;
  padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
 .front>*{max-width:min(46vw,460px)}
 .front p{margin:0}
@@ -30,10 +38,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 #8f1f0d}
 .alt{background:#ffffffd9;color:var(--ink);padding:10px 20px;border-radius:999px;font-size:17px}
 #pts{font-size:clamp(34px,5.4vw,56px);white-space:nowrap}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-#msg:empty{display:none}#msg{font-weight:700;background:#fff;border-radius:12px;padding:8px 12px}
-#share{position:fixed;top:max(8px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+.note:empty{display:none}.note{-webkit-user-select:text;user-select:text;overflow-wrap:anywhere;font-weight:700;background:#fff;border-radius:12px;padding:8px 12px}
 .stats{display:flex;gap:26px;flex-wrap:wrap}.stats b{display:block;font-size:30px;line-height:1}
-@media(orientation:portrait){.front{justify-content:flex-end}.front>*{max-width:100%}h1,h2{font-size:clamp(48px,16vw,96px)}}
+#end .row{gap:8px;max-width:none}
+@media(orientation:portrait){.front{justify-content:safe flex-end}.front>*{max-width:100%}h1,h2{font-size:clamp(48px,16vw,96px)}}
 @media(max-height:330px){.front{gap:8px}.how{font-size:15px;line-height:1.25}h1,h2{font-size:44px}}
 
 #game{background:radial-gradient(circle at 50% 50%,#2b3c44 0,#131f25 62%,#0b1317 100%);touch-action:none;color:#fff}
@@ -69,14 +77,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <main id="start" class="front">
  <h1>Plumazo</h1>
  <p class="how">Coge el móvil en horizontal y gira sobre ti mismo: los pájaros vuelan a tu alrededor. Pulgar izquierdo para el zoom, pulgar derecho para disparar.</p>
- <p id="msg" role="status"></p>
- <div class="row"><button id="go" class="go">Empezar a cazar</button><button id="alt" class="alt">Probar sin cámara</button></div>
+ <p id="msg" class="note" role="status"></p>
+ <div class="row"><button id="go" class="go">Empezar a cazar</button><button id="alt" class="alt">Probar sin cámara</button><button id="shareGame" class="alt">Compartir</button></div>
 </main>
 <section id="end" class="front" hidden>
  <h2 id="pts"></h2>
  <div class="stats"><span><b id="e1"></b>pájaros</span><span><b id="e2"></b>puntería</span><span><b id="e3"></b>tiro más lejano</span></div>
  <p id="rec"></p>
- <div class="row"><button id="again" class="go">Otra ronda</button><button id="home" class="alt">Volver al inicio</button></div>
+ <div class="row"><button id="again" class="go">Otra ronda</button><button id="shareScore" class="alt">Compartir</button><button id="home" class="alt">Inicio</button></div>
+ <p id="msg2" class="note" role="status"></p>
 </section>
 <section id="game" class="fill" hidden>
  <div id="scope"><div id="lens"><video id="cam" playsinline muted autoplay hidden></video><canvas id="view"></canvas></div><div id="shade"></div></div>
@@ -140,8 +149,8 @@ function drawFeather(c,x,y,s,rot,col){
 /* ---------- cartel ---------- */
 const HILL=['#a9dcd3','#6fbcb6','#37918f','#176068'];
 const hillY=(i,a)=>[7,4.5,2,-1.5][i]+(3.2-i*.4)*Math.sin(a*(.045+i*.021)+i*2.1)+(1.2)*Math.sin(a*(.13+i*.05)+i);
-function poster(){
- const cv=$('poster'),W=innerWidth,H=innerHeight,q=Math.min(devicePixelRatio||1,2),c=cv.getContext('2d');
+function poster(cv=$('poster'),W=innerWidth,H=innerHeight,q=Math.min(devicePixelRatio||1,2)){
+ const c=cv.getContext('2d');
  cv.width=W*q;cv.height=H*q;c.scale(q,q);
  const port=H>W,cx=port?W*.54:W*.74,cy=port?H*.3:H*.48,R=port?Math.min(W*.38,H*.24):Math.min(H*.42,W*.23);
  const paint=z=>{
@@ -378,11 +387,10 @@ async function camera(){
  }catch(e){S.cam=false;$('cam').hidden=true;return false}
 }
 function stopCam(){stream?.getTracks().forEach(t=>t.stop());stream=null;S.cam=false;$('cam').hidden=true}
-const share=v=>{const e=$('share');if(e)e.hidden=!v}; // solo existe en el artefacto de Claude
 function begin(){
  Object.assign(S,{on:true,paused:false,mode:ori?'gyro':'drag',t:90,score:0,hits:0,shots:0,far:0,ammo:5,ready:0,reload:0,birds:[],bits:[],tags:[],kick:0,flash:0,now:0});
  if(S.mode=='drag'){S.F=dir(S.yaw,S.pitch)}
- $('start').hidden=$('end').hidden=true;share(false);$('game').hidden=false;$('pause').hidden=true;$('toast').hidden=true;$('msg').textContent='';
+ $('start').hidden=$('end').hidden=true;$('game').hidden=false;$('pause').hidden=true;$('toast').hidden=true;$('msg').textContent='';
  setZoom(1);fillBirds(true);hud();layout();
  try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}
  cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame);
@@ -391,12 +399,42 @@ function finish(){
  S.on=false;cancelAnimationFrame(raf);const best=+(mem.get('plumazo-best')||0);
  $('pts').textContent=S.score.toLocaleString('es-ES')+' puntos';$('e1').textContent=S.hits;$('e2').textContent=(S.shots?Math.round(S.hits/S.shots*100):0)+' %';$('e3').textContent=S.far?S.far+' m':'–';
  $('rec').textContent=S.score>best?'Récord nuevo en este móvil.':'Tu récord: '+best.toLocaleString('es-ES')+' puntos.';if(S.score>best)mem.set('plumazo-best',S.score);
+ $('msg2').textContent='';prepararResultado();
  $('game').hidden=true;$('end').hidden=false;poster();tone(660,660,.12,.25);tone(880,880,.25,.25,.14);
 }
+/* ---------- compartir ---------- */
+const URL_JUEGO='https://lbcommer.github.io/game-plumazo/';
+function tarjeta(r){ // imagen de 1200 × 630; sin resultado, la de la portada
+ const cv=document.createElement('canvas');poster(cv,1200,630,1);const c=cv.getContext('2d'),X=56;
+ const txt=(s,y,px,f='"Bowlby One",Impact',w=400)=>{do c.font=`${w} ${px}px ${f},sans-serif`;while(c.measureText(s).width>530&&--px>20);c.fillText(s,X,y)};
+ const ui='"Barlow Semi Condensed","Arial Narrow"';c.fillStyle='#10262e';
+ if(r){txt('Plumazo',118,60);txt(r.score.toLocaleString('es-ES'),288,170);txt('puntos',362,60);
+  [[r.hits,r.hits==1?'pájaro':'pájaros'],[r.acc+' %','puntería'],[r.far?r.far+' m':'–','tiro más lejano']].forEach(([a,b],i)=>{c.font=`700 50px ${ui},sans-serif`;c.fillText(a,X+i*170,448);c.font=`600 28px ${ui},sans-serif`;c.fillText(b,X+i*170,482)});
+ }else{txt('Plumazo',250,116);txt('Caza pájaros con la cámara',318,42,ui,600);txt('de tu móvil',366,42,ui,600)}
+ c.fillStyle='#fff';txt('lbcommer.github.io/game-plumazo',592,34,ui,700);return cv;
+}
+let ultimo=null;
+function prepararResultado(){ // se dibuja al acabar: el menú de compartir solo se abre dentro del propio toque
+ const r=ultimo={score:S.score,hits:S.hits,acc:S.shots?Math.round(S.hits/S.shots*100):0,far:S.far,file:null};
+ try{tarjeta(r).toBlob(b=>{if(b)r.file=new File([b],'plumazo.jpg',{type:'image/jpeg'})},'image/jpeg',.9)}catch(e){}
+}
+const frase=r=>r.hits?`He hecho ${r.score.toLocaleString('es-ES')} puntos en Plumazo: ${r.hits} ${r.hits==1?'pájaro':'pájaros'}, ${r.acc} % de puntería y un tiro a ${r.far} m. ¿Me superas?`:'En Plumazo se me han escapado todos los pájaros. ¿Lo haces mejor?';
+async function compartir(texto,file,aviso){
+ aviso.textContent='';
+ if(navigator.share)try{
+  const conImagen=file&&navigator.canShare?.({files:[file]});
+  // con imagen, muchas apps ignoran el campo url: el enlace va también en el texto
+  await navigator.share(conImagen?{files:[file],text:texto+' '+URL_JUEGO}:{title:'Plumazo',text:texto,url:URL_JUEGO});return;
+ }catch(e){if(e.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(texto+' '+URL_JUEGO);aviso.textContent='Copiado. Pégalo donde quieras.'}
+ catch(e){aviso.textContent=URL_JUEGO}
+}
+$('shareGame').addEventListener('click',()=>compartir('Plumazo: caza pájaros con la cámara de tu móvil.',null,$('msg')));
+$('shareScore').addEventListener('click',()=>compartir(frase(ultimo),ultimo.file,$('msg2')));
 $('go').addEventListener('click',()=>start(true));$('alt').addEventListener('click',()=>start(false));
 $('again').addEventListener('click',()=>{audio();begin()});
-$('home').addEventListener('click',()=>{stopCam();$('end').hidden=true;$('start').hidden=false;share(true)});
-window.plumazo={S,shoot,setZoom,get V(){return V},proj}; // para probar desde la consola
+$('home').addEventListener('click',()=>{stopCam();$('end').hidden=true;$('start').hidden=false});
+window.plumazo={S,tarjeta,shoot,setZoom,get V(){return V},proj}; // para probar desde la consola
 }
 </script>
 </body>

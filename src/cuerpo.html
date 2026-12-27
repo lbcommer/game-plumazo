@@ -2,14 +2,15 @@
 <main id="start" class="front">
  <h1>Plumazo</h1>
  <p class="how">Coge el móvil en horizontal y gira sobre ti mismo: los pájaros vuelan a tu alrededor. Pulgar izquierdo para el zoom, pulgar derecho para disparar.</p>
- <p id="msg" role="status"></p>
- <div class="row"><button id="go" class="go">Empezar a cazar</button><button id="alt" class="alt">Probar sin cámara</button></div>
+ <p id="msg" class="note" role="status"></p>
+ <div class="row"><button id="go" class="go">Empezar a cazar</button><button id="alt" class="alt">Probar sin cámara</button><button id="shareGame" class="alt">Compartir</button></div>
 </main>
 <section id="end" class="front" hidden>
  <h2 id="pts"></h2>
  <div class="stats"><span><b id="e1"></b>pájaros</span><span><b id="e2"></b>puntería</span><span><b id="e3"></b>tiro más lejano</span></div>
  <p id="rec"></p>
- <div class="row"><button id="again" class="go">Otra ronda</button><button id="home" class="alt">Volver al inicio</button></div>
+ <div class="row"><button id="again" class="go">Otra ronda</button><button id="shareScore" class="alt">Compartir</button><button id="home" class="alt">Inicio</button></div>
+ <p id="msg2" class="note" role="status"></p>
 </section>
 <section id="game" class="fill" hidden>
  <div id="scope"><div id="lens"><video id="cam" playsinline muted autoplay hidden></video><canvas id="view"></canvas></div><div id="shade"></div></div>

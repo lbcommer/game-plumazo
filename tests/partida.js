@@ -8,7 +8,12 @@ const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
     const p = await ctx.newPage(), errores = [];
     p.on('pageerror', e => errores.push(e.message));
     await p.route('**/*', r => r.request().url() === 'https://plumazo.test/' ? r.fulfill({ contentType: 'text/html', body: html }) : r.abort());
+    await p.addInitScript(() => { window.enviado = []; navigator.canShare = () => true; navigator.share = async d => { enviado.push({ ...d, files: (d.files || []).map(f => [f.name, f.type, f.size]) }); }; });
     await p.goto('https://plumazo.test/');
+
+    // Compartir el juego desde la portada
+    await p.tap('#shareGame');
+    assert.equal((await p.evaluate(() => enviado[0])).url, 'https://lbcommer.github.io/game-plumazo/');
 
     // Con cámara y giroscopio: la mira sigue al móvil
     await p.tap('#go');
@@ -30,6 +35,13 @@ const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
     // Al acabar el tiempo sale el resultado y se puede repetir
     await p.evaluate(() => { plumazo.S.t = .05; });
     await p.waitForSelector('#end:not([hidden])');
+    await p.waitForTimeout(300); await p.tap('#shareScore');
+    const env = await p.evaluate(() => enviado.at(-1));
+    assert(env.text.includes('puntos en Plumazo') && env.text.endsWith('https://lbcommer.github.io/game-plumazo/'), env.text);
+    assert(env.files[0][2] > 20000, 'lleva la imagen del resultado');
+    // Sin menú de compartir, o si falla, se copia; si tampoco se puede, se enseña el enlace
+    await p.evaluate(() => { navigator.share = async () => { throw new DOMException('', 'NotAllowedError'); }; });
+    await p.tap('#shareScore'); await p.waitForFunction(() => document.getElementById('msg2').textContent);
     await p.tap('#home'); assert(await p.isVisible('#go'));
     await p.tap('#alt'); await p.waitForFunction(() => plumazo.S.on && plumazo.S.score === 0);
     assert.deepEqual(errores, []);

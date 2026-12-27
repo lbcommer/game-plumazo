@@ -16,6 +16,8 @@ Solo para móvil y en horizontal. La cámara y el giroscopio exigen que la pági
 
 Cada ronda dura 90 segundos. El cargador lleva cinco cartuchos y se recarga solo. Las flechas del borde de la mira señalan los pájaros más cercanos.
 
+Desde la portada se comparte el juego, y al acabar la ronda, una imagen con el resultado. Si el navegador no tiene menú de compartir, se copia el texto con el enlace.
+
 Si no hay cámara se caza en un paisaje dibujado, y si no hay giroscopio se arrastra la mira con el dedo.
 
 ![Un acierto durante la partida](docs/partida.png)
@@ -38,6 +40,7 @@ A esos puntos se suma la distancia en metros, redondeada a decenas.
 | `src/juego.js` | Pájaros, giroscopio, puntería, sonido, zoom y permisos |
 | `src/estilos.css`, `src/cuerpo.html` | Interfaz |
 | `icons/` | Favicon e iconos |
+| `docs/compartir.jpg` | Imagen de la vista previa del enlace. Se regenera con `npm run imagen` (necesita Playwright) |
 
 `node build.js --artefacto=RUTA` genera además la versión que se publica como artefacto de Claude.
 
