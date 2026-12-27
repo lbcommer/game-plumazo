@@ -1,0 +1,23 @@
+<div class="fill"><canvas id="poster" aria-hidden="true"></canvas></div>
+<main id="start" class="front">
+ <h1>Plumazo</h1>
+ <p class="how">Coge el móvil en horizontal y gira sobre ti mismo: los pájaros vuelan a tu alrededor. Pulgar izquierdo para el zoom, pulgar derecho para disparar.</p>
+ <p id="msg" role="status"></p>
+ <div class="row"><button id="go" class="go">Empezar a cazar</button><button id="alt" class="alt">Probar sin cámara</button></div>
+</main>
+<section id="end" class="front" hidden>
+ <h2 id="pts"></h2>
+ <div class="stats"><span><b id="e1"></b>pájaros</span><span><b id="e2"></b>puntería</span><span><b id="e3"></b>tiro más lejano</span></div>
+ <p id="rec"></p>
+ <div class="row"><button id="again" class="go">Otra ronda</button><button id="home" class="alt">Volver al inicio</button></div>
+</section>
+<section id="game" class="fill" hidden>
+ <div id="scope"><div id="lens"><video id="cam" playsinline muted autoplay hidden></video><canvas id="view"></canvas></div><div id="shade"></div></div>
+ <div id="zoom" role="slider" tabindex="0" aria-label="Zoom de la mira" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><div id="knob"><div id="tape"></div></div></div>
+ <div class="hud" id="hs">Puntos<b id="sc">0</b></div>
+ <div class="hud" id="ht">Tiempo<b id="tm">90</b></div>
+ <div id="right"><div id="ammo" aria-hidden="true"></div><button id="fire">Disparar</button></div>
+ <div id="toast" role="status" hidden></div>
+ <div id="turn" class="stop" hidden><h2>Gira el móvil</h2><p>Plumazo se juega en horizontal. Si la pantalla no gira, quita el bloqueo de rotación.</p></div>
+ <div id="pause" class="stop" hidden><h2>En pausa</h2><button id="resume" class="go">Seguir cazando</button></div>
+</section>
