@@ -38,6 +38,8 @@ Everything is in one block scope. `S` holds the mutable game state, and `window.
 
 **Lining up with the camera.** The video is a `<video>` behind the transparent `#view` canvas, not drawn into it. `draw` moves and scales it with a CSS transform for zoom and sway, while `layout` derives the focal length `fbase` from the lens diameter `D`, the video's aspect ratio and an assumed `HFOV` of 65°. The 1.03 overscan factor appears in both `layout` and `draw` and must match, or birds drift against the background. Without a camera, `land()` paints a landscape instead.
 
+**Challenge links.** `RETO` is parsed once from `?de=NAME&reto=POINTS` and stays `null` when the link is plain or malformed. Both values come from an untrusted URL: clean names with `limpiar` and render them only with `textContent`. The start screen always shares the plain URL; only the end screen builds a challenge link (`urlReto`), and only if something was hit.
+
 **Fallbacks.** Camera and gyroscope are independent: any combination must be playable. A gyroscope event arriving after the round starts switches from drag to gyro (`useGyro`).
 
 **User-gesture constraints.** Several flows are shaped by browser rules and are easy to break by adding an `await`:

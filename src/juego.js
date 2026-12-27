@@ -73,6 +73,19 @@ function poster(cv=$('poster'),W=innerWidth,H=innerHeight,q=Math.min(devicePixel
 }
 poster();
 
+/* ---------- reto por enlace ---------- */
+// ?de=Ana&reto=1240. Lo escribe cualquiera en la dirección: se limpia y solo se pinta con textContent
+const URL_JUEGO='https://lbcommer.github.io/game-plumazo/';
+const num=n=>n.toLocaleString('es-ES');
+const limpiar=s=>[...(s||'').replace(/\p{C}/gu,'').replace(/\s+/g,' ').trim()].slice(0,16).join('').trim();
+const RETO=(()=>{const q=new URLSearchParams(location.search),n=q.get('reto')||'';return/^\d{1,6}$/.test(n)&&+n>0?{pts:+n,de:limpiar(q.get('de'))}:null})();
+// los puntos van al final para que ninguna app corte el enlace en un signo del nombre
+const urlReto=(pts,de)=>URL_JUEGO+'?'+(de?'de='+encodeURIComponent(de)+'&':'')+'reto='+pts;
+if(RETO){
+ $('reto').textContent=RETO.de?`${RETO.de} te reta a superar sus ${num(RETO.pts)} puntos.`:`Te retan a superar ${num(RETO.pts)} puntos.`;
+ $('reto').hidden=false;$('go').textContent='Aceptar el reto';$('start').classList.add('retado');
+}
+
 /* ---------- estado ---------- */
 const S={on:false,paused:false,mode:'drag',cam:false,z:1,t:90,score:0,hits:0,shots:0,far:0,ammo:5,ready:0,reload:0,birds:[],bits:[],tags:[],kick:0,flash:0,now:0,yaw:0,pitch:12,F:[0,1,0],U:[0,0,1],R:[1,0,0]};
 let D=300,fbase=420,ctx=$('view').getContext('2d'),stream=null,raf=0,last=0,ori=null,flip=1,chirpAt=1;
@@ -140,6 +153,7 @@ function shoot(){
  for(const b of S.birds){const p=proj(b.d);if(p.z<=0)continue;const e=Math.hypot(p.x-D/2,p.y-D/2),r=Math.max(unit(b)*.72,D*.022);if(e<r&&e<bd){bd=e;hit=b}}
  if(hit){
   const m=Math.round(hit.dist),pts=hit.k.pts+Math.round(m/10)*10;
+  if(RETO&&S.score<=RETO.pts&&S.score+pts>RETO.pts){toast('¡Reto superado! Sigue sumando.',3000);[660,880,1320].forEach((f,i)=>tone(f,f,.16,.2,.3+i*.12))}
   S.score+=pts;S.hits++;S.far=Math.max(S.far,m);S.birds.splice(S.birds.indexOf(hit),1);
   for(let i=0;i<24;i++)S.bits.push({az:hit.az,el:hit.el,dist:hit.dist,va:rnd(-3.4,3.4),ve:rnd(-1.4,4),r:rnd(0,6),vr:rnd(-5,5),s:rnd(.1,.26),t:rnd(1,2),c:pick([hit.k.c,hit.k.d,hit.k.b,'#fff'])});
   S.tags.push({d:hit.d,t:1.6,s:'+'+pts,m:hit.k.n+', '+m+' m'});
@@ -150,7 +164,7 @@ function shoot(){
  if(S.ammo<=0){S.reload=1.4;tone(300,220,.05,.3,.5,0,'square');tone(500,380,.05,.3,1.15,0,'square')}
  hud();
 }
-function hud(){$('sc').textContent=S.score;$('tm').textContent=Math.ceil(S.t);$('ammo').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<S.ammo?'':'no'}"></i>`).join('');$('fire').classList.toggle('off',S.reload>0);$('fire').textContent=S.reload>0?'Recarga':'Disparar'}
+function hud(){$('sc').textContent=S.score;if(RETO){const si=S.score>RETO.pts;$('meta').textContent=si?'Reto superado':'Reto '+num(RETO.pts);$('meta').classList.toggle('si',si)}$('tm').textContent=Math.ceil(S.t);$('ammo').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<S.ammo?'':'no'}"></i>`).join('');$('fire').classList.toggle('off',S.reload>0);$('fire').textContent=S.reload>0?'Recarga':'Disparar'}
 
 /* ---------- dibujo ---------- */
 function land(){ // paisaje de práctica cuando no hay cámara
@@ -297,18 +311,21 @@ function begin(){
 }
 function finish(){
  S.on=false;cancelAnimationFrame(raf);const best=+(mem.get('plumazo-best')||0);
- $('pts').textContent=S.score.toLocaleString('es-ES')+' puntos';$('e1').textContent=S.hits;$('e2').textContent=(S.shots?Math.round(S.hits/S.shots*100):0)+' %';$('e3').textContent=S.far?S.far+' m':'–';
- $('rec').textContent=S.score>best?'Récord nuevo en este móvil.':'Tu récord: '+best.toLocaleString('es-ES')+' puntos.';if(S.score>best)mem.set('plumazo-best',S.score);
- $('msg2').textContent='';prepararResultado();
+ $('pts').textContent=num(S.score)+' puntos';$('e1').textContent=S.hits;$('e2').textContent=(S.shots?Math.round(S.hits/S.shots*100):0)+' %';$('e3').textContent=S.far?S.far+' m':'–';
+ $('rec').textContent=duelo()+(S.score>best?'Récord nuevo en este móvil.':'Tu récord: '+num(best)+' puntos.');if(S.score>best)mem.set('plumazo-best',S.score);
+ $('msg2').textContent='';$('firma').hidden=!S.hits;$('shareScore').textContent=S.hits?'Retar a un amigo':'Compartir';prepararResultado();
  $('game').hidden=true;$('end').hidden=false;poster();tone(660,660,.12,.25);tone(880,880,.25,.25,.14);
 }
+function duelo(){
+ if(!RETO)return'';const d=S.score-RETO.pts,n=Math.abs(d),p=num(n)+(n==1?' punto':' puntos');
+ return d>0?`¡Has superado ${RETO.de?'a '+RETO.de:'el reto'} por ${p}! `:d?`Te ${n==1?'ha':'han'} faltado ${p} para alcanzar ${RETO.de?'a '+RETO.de:'el reto'}. `:`Empate${RETO.de?' con '+RETO.de:''}: te falta un punto para superar el reto. `;
+}
 /* ---------- compartir ---------- */
-const URL_JUEGO='https://lbcommer.github.io/game-plumazo/';
 function tarjeta(r){ // imagen de 1200 × 630; sin resultado, la de la portada
  const cv=document.createElement('canvas');poster(cv,1200,630,1);const c=cv.getContext('2d'),X=56;
  const txt=(s,y,px,f='"Bowlby One",Impact',w=400)=>{do c.font=`${w} ${px}px ${f},sans-serif`;while(c.measureText(s).width>530&&--px>20);c.fillText(s,X,y)};
  const ui='"Barlow Semi Condensed","Arial Narrow"';c.fillStyle='#10262e';
- if(r){txt('Plumazo',118,60);txt(r.score.toLocaleString('es-ES'),288,170);txt('puntos',362,60);
+ if(r){txt('Plumazo',118,60);txt(num(r.score),288,170);txt('puntos',362,60);
   [[r.hits,r.hits==1?'pájaro':'pájaros'],[r.acc+' %','puntería'],[r.far?r.far+' m':'–','tiro más lejano']].forEach(([a,b],i)=>{c.font=`700 50px ${ui},sans-serif`;c.fillText(a,X+i*170,448);c.font=`600 28px ${ui},sans-serif`;c.fillText(b,X+i*170,482)});
  }else{txt('Plumazo',250,116);txt('Caza pájaros con la cámara',318,42,ui,600);txt('de tu móvil',366,42,ui,600)}
  c.fillStyle='#fff';txt('lbcommer.github.io/game-plumazo',592,34,ui,700);return cv;
@@ -318,19 +335,25 @@ function prepararResultado(){ // se dibuja al acabar: el menú de compartir solo
  const r=ultimo={score:S.score,hits:S.hits,acc:S.shots?Math.round(S.hits/S.shots*100):0,far:S.far,file:null};
  try{tarjeta(r).toBlob(b=>{if(b)r.file=new File([b],'plumazo.jpg',{type:'image/jpeg'})},'image/jpeg',.9)}catch(e){}
 }
-const frase=r=>r.hits?`He hecho ${r.score.toLocaleString('es-ES')} puntos en Plumazo: ${r.hits} ${r.hits==1?'pájaro':'pájaros'}, ${r.acc} % de puntería y un tiro a ${r.far} m. ¿Me superas?`:'En Plumazo se me han escapado todos los pájaros. ¿Lo haces mejor?';
-async function compartir(texto,file,aviso){
+const frase=r=>RETO&&r.score>RETO.pts?`He superado el reto${RETO.de?' de '+RETO.de:''} en Plumazo: ${num(r.score)} puntos contra ${num(RETO.pts)}. ¿Me superas?`
+ :r.hits?`He hecho ${num(r.score)} puntos en Plumazo: ${r.hits} ${r.hits==1?'pájaro':'pájaros'}, ${r.acc} % de puntería y un tiro a ${r.far} m. ¿Me superas?`:'En Plumazo se me han escapado todos los pájaros. ¿Lo haces mejor?';
+async function compartir(texto,file,aviso,url=URL_JUEGO){
  aviso.textContent='';
  if(navigator.share)try{
   const conImagen=file&&navigator.canShare?.({files:[file]});
   // con imagen, muchas apps ignoran el campo url: el enlace va también en el texto
-  await navigator.share(conImagen?{files:[file],text:texto+' '+URL_JUEGO}:{title:'Plumazo',text:texto,url:URL_JUEGO});return;
+  await navigator.share(conImagen?{files:[file],text:texto+' '+url}:{title:'Plumazo',text:texto,url});return;
  }catch(e){if(e.name=='AbortError')return}
- try{await navigator.clipboard.writeText(texto+' '+URL_JUEGO);aviso.textContent='Copiado. Pégalo donde quieras.'}
- catch(e){aviso.textContent=URL_JUEGO}
+ try{await navigator.clipboard.writeText(texto+' '+url);aviso.textContent='Copiado. Pégalo donde quieras.'}
+ catch(e){aviso.textContent=url}
+ aviso.scrollIntoView({block:'nearest'}); // en horizontal queda por debajo del borde
 }
 $('shareGame').addEventListener('click',()=>compartir('Plumazo: caza pájaros con la cámara de tu móvil.',null,$('msg')));
-$('shareScore').addEventListener('click',()=>compartir(frase(ultimo),ultimo.file,$('msg2')));
+$('nombre').value=mem.get('plumazo-nombre')||'';
+$('nombre').addEventListener('change',()=>mem.set('plumazo-nombre',limpiar($('nombre').value)));
+$('nombre').addEventListener('keydown',e=>{if(e.key=='Enter')e.target.blur()});
+// la portada comparte el juego sin más; el reto sale de la ronda recién jugada
+$('shareScore').addEventListener('click',()=>compartir(frase(ultimo),ultimo.file,$('msg2'),ultimo.hits?urlReto(ultimo.score,limpiar($('nombre').value)):URL_JUEGO));
 $('go').addEventListener('click',()=>start(true));$('alt').addEventListener('click',()=>start(false));
 $('again').addEventListener('click',()=>{audio();begin()});
 $('home').addEventListener('click',()=>{stopCam();$('end').hidden=true;$('start').hidden=false});
